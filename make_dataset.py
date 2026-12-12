@@ -18,3 +18,19 @@ TITLES = {
            "AI Engineer", "Sviluppatore Backend", "Sviluppatore Full Stack", "DevOps Engineer",
            "Data Engineer", "Tester Software"],
 }
+
+SKILLS = ["Python", "SQL", "Java", "JavaScript", "TypeScript", "C#", "Go", "Docker",
+          "Kubernetes", "AWS", "Azure", "GCP", "FastAPI", "Django", "Flask", "React",
+          "PostgreSQL", "MongoDB", "Pandas", "NumPy", "scikit-learn", "PyTorch",
+          "TensorFlow", "LangChain", "LangGraph", "RAG", "Spark", "Airflow", "Git",
+          "Linux", "Terraform", "MLflow", "Power BI", "Tableau", "Excel"]
+
+DEGREES = {
+    "en": ["BSc in Computer Science", "MSc in Computer Science", "MSc in Data Science",
+           "BSc in Mathematics", "MSc in Artificial Intelligence", "BEng in Computer Engineering",
+           "MSc in Statistics"],
+    "it": ["Laurea Triennale in Informatica", "Laurea Magistrale in Informatica",
+           "Laurea Magistrale in Data Science", "Laurea Triennale in Matematica",
+           "Laurea Magistrale in Intelligenza Artificiale",
+           "Laurea in Ingegneria Informatica", "Laurea Magistrale in Statistica"],
+}
