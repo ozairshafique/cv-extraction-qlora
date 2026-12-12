@@ -51,3 +51,35 @@ LANGS = {
 }
 LEVELS = ["A2", "B1", "B2", "C1", "C2", "native"]
 LEVEL_TEXT = {"en": {"native": "native"}, "it": {"native": "madrelingua"}}
+
+def make_person(fake_en, fake_it, rng):
+    lang = rng.choice(["en", "it"])
+    fake = fake_it if lang == "it" else fake_en
+    idx = rng.randrange(len(TITLES["en"]))
+    n_skills = rng.randint(3, 9)
+    deg_idx = rng.randrange(len(DEGREES["en"]))
+
+    person = {
+        "lang": lang,
+        "full_name": fake.name(),
+        "title_en": TITLES["en"][idx],
+        "title_shown": TITLES[lang][idx],
+        "location": rng.choice(CITIES),
+        "years": rng.randint(0, 15),
+        "skills": rng.sample(SKILLS, n_skills),
+        "degree_en": DEGREES["en"][deg_idx],
+        "degree_shown": DEGREES[lang][deg_idx],
+        "university": rng.choice(UNIVERSITIES),
+        "grad_year": rng.randint(2005, 2025),
+        "languages": [],
+        "email": fake.email(),
+    }
+    for l in rng.sample(list(LANGS["en"]), rng.randint(1, 3)):
+        person["languages"].append({"language": l, "level": rng.choice(LEVELS)})
+
+    # Some CVs miss fields on purpose, so the model learns to output null / [].
+    person["has_location"] = rng.random() > 0.15
+    person["has_years"] = rng.random() > 0.15
+    person["has_education"] = rng.random() > 0.10
+    person["has_languages"] = rng.random() > 0.20
+    return person
