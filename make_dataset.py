@@ -165,3 +165,22 @@ def render_cv(p, rng):
                      + (f"\n\n## Lingue\n{langs}" if langs else "")),
         ]
     return rng.choice(layouts)()
+
+def make_label(p):
+    """ Return the structured data for a person as a dictionary, with null or [] for missing values."""
+    return {
+        "full_name": p["full_name"],
+        "current_title": p["title_en"],
+        "location": p["location"] if p["has_location"] else None,
+        "years_experience": p["years"] if p["has_years"] else None,
+        "skills": p["skills"],
+        "education": ({"degree": p["degree_en"], "institution": p["university"], "year": p["grad_year"]} if p["has_education"] else None),
+        "languages": (p["languages"] if p["has_languages"] else []),
+    }
+
+if __name__ == "__main__":
+    rng = random.Random(42)
+    faker = Faker.seed(0)
+    for _ in range(9):
+        p = make_person(Faker("en_GB"), Faker("it_IT"), rng)
+        print(json.dumps(make_label(p), ensure_ascii=False, indent=2))
