@@ -42,3 +42,12 @@ UNIVERSITIES = ["Università di Bari Aldo Moro", "Politecnico di Milano", "Unive
 
 CITIES = ["Bari", "Milano", "Roma", "Torino", "Bologna", "Napoli", "Firenze", "Padova",
           "Lecce", "Verona", "London", "Berlin"]
+
+LANGS = {
+    "en": {"Italian": "Italian", "English": "English", "French": "French",
+           "Spanish": "Spanish", "German": "German"},
+    "it": {"Italian": "Italiano", "English": "Inglese", "French": "Francese",
+           "Spanish": "Spagnolo", "German": "Tedesco"},
+}
+LEVELS = ["A2", "B1", "B2", "C1", "C2", "native"]
+LEVEL_TEXT = {"en": {"native": "native"}, "it": {"native": "madrelingua"}}
