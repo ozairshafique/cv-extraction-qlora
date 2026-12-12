@@ -83,3 +83,12 @@ def make_person(fake_en, fake_it, rng):
     person["has_education"] = rng.random() > 0.10
     person["has_languages"] = rng.random() > 0.20
     return person
+
+def level_text(level, lang):
+    return LEVEL_TEXT[lang].get(level, level)
+
+
+def langs_line(p):
+    lang = p["lang"]
+    return ", ".join(f"{LANGS[lang][x['language']]} ({level_text(x['level'], lang)})"
+                     for x in p["languages"])
