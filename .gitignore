@@ -1,0 +1,85 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+envs/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checking and linting
+.mypy_cache/
+.pyre/
+.ruff_cache/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Fine-tuning outputs (this project)
+*.gguf
+lora_model/
+model_gguf/
+*.pt
+*.pth
+*.key
+
+# ML and data artifacts
+checkpoints/
+checkpoint-*/
+models/
+outputs/
+wandb/
+runs/
+logs/
+*.ckpt
+*.safetensors
+*.bin
+
+# Large datasets and caches
+data/raw/
+data/external/
+cache/
+.cache/
+*.arrow
+*.parquet
+
