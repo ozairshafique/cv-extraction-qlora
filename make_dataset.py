@@ -92,3 +92,76 @@ def langs_line(p):
     lang = p["lang"]
     return ", ".join(f"{LANGS[lang][x['language']]} ({level_text(x['level'], lang)})"
                      for x in p["languages"])
+
+def render_cv(p, rng):
+    """Write the CV text in one of 8 layouts."""
+    lang = p["lang"]
+    years = p["years"]
+    loc = p["location"] if p["has_location"] else None
+    edu = (f"{p['degree_shown']} - {p['university']} ({p['grad_year']})"
+           if p["has_education"] else None)
+    langs = langs_line(p) if p["has_languages"] else None
+    skills_comma = ", ".join(p["skills"])
+    skills_bullets = "\n".join(f"- {s}" for s in p["skills"])
+
+    if lang == "en":
+        yrs = (f"{years} years of experience" if years != 1 else "1 year of experience")
+        layouts = [
+            lambda: "\n".join(x for x in [
+                p["full_name"].upper(), p["title_shown"],
+                f"Location: {loc}" if loc else None, f"Email: {p['email']}", "",
+                f"SUMMARY\n{p['title_shown']} with {yrs}." if p["has_years"] else "SUMMARY\nMotivated professional.",
+                f"\nSKILLS\n{skills_bullets}",
+                f"\nEDUCATION\n{edu}" if edu else None,
+                f"\nLANGUAGES\n{langs}" if langs else None]),
+            lambda: (f"{p['full_name']} | {p['title_shown']}" + (f" | {loc}" if loc else "")
+                     + f"\n{p['email']}\n\n"
+                     + (f"I have {yrs} working as a {p['title_shown']}. " if p["has_years"] else "")
+                     + f"My main tools are {skills_comma}."
+                     + (f"\nI studied {p['degree_shown']} at {p['university']}, graduating in {p['grad_year']}." if edu else "")
+                     + (f"\nLanguages: {langs}." if langs else "")),
+            lambda: "\n".join(x for x in [
+                f"Name: {p['full_name']}", f"Role: {p['title_shown']}",
+                f"City: {loc}" if loc else None,
+                f"Experience: {years} years" if p["has_years"] else None,
+                f"Tech stack: {skills_comma}",
+                f"Degree: {edu}" if edu else None,
+                f"Spoken languages: {langs}" if langs else None]),
+            lambda: (f"# {p['full_name']}\n**{p['title_shown']}**" + (f" — {loc}" if loc else "")
+                     + "\n\n## Profile\n"
+                     + (f"{yrs} in the field. " if p["has_years"] else "Experienced professional. ")
+                     + f"\n\n## Technical skills\n{skills_comma}"
+                     + (f"\n\n## Education\n{edu}" if edu else "")
+                     + (f"\n\n## Languages\n{langs}" if langs else "")),
+        ]
+    else:
+        yrs = (f"{years} anni di esperienza" if years != 1 else "1 anno di esperienza")
+        layouts = [
+            lambda: "\n".join(x for x in [
+                p["full_name"].upper(), p["title_shown"],
+                f"Residenza: {loc}" if loc else None, f"Email: {p['email']}", "",
+                f"PROFILO\n{p['title_shown']} con {yrs}." if p["has_years"] else "PROFILO\nProfessionista motivato.",
+                f"\nCOMPETENZE\n{skills_bullets}",
+                f"\nFORMAZIONE\n{edu}" if edu else None,
+                f"\nLINGUE\n{langs}" if langs else None]),
+            lambda: (f"{p['full_name']} – {p['title_shown']}" + (f" – {loc}" if loc else "")
+                     + f"\n{p['email']}\n\n"
+                     + (f"Ho {yrs} come {p['title_shown']}. " if p["has_years"] else "")
+                     + f"Lavoro soprattutto con {skills_comma}."
+                     + (f"\nHo conseguito la {p['degree_shown']} presso {p['university']} nel {p['grad_year']}." if edu else "")
+                     + (f"\nLingue: {langs}." if langs else "")),
+            lambda: "\n".join(x for x in [
+                f"Nome: {p['full_name']}", f"Ruolo: {p['title_shown']}",
+                f"Città: {loc}" if loc else None,
+                f"Esperienza: {years} anni" if p["has_years"] else None,
+                f"Competenze tecniche: {skills_comma}",
+                f"Titolo di studio: {edu}" if edu else None,
+                f"Lingue conosciute: {langs}" if langs else None]),
+            lambda: (f"# {p['full_name']}\n**{p['title_shown']}**" + (f" — {loc}" if loc else "")
+                     + "\n\n## Chi sono\n"
+                     + (f"{yrs} nel settore. " if p["has_years"] else "Professionista con esperienza. ")
+                     + f"\n\n## Competenze\n{skills_comma}"
+                     + (f"\n\n## Formazione\n{edu}" if edu else "")
+                     + (f"\n\n## Lingue\n{langs}" if langs else "")),
+        ]
+    return rng.choice(layouts)()
