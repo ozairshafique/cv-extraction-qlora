@@ -34,3 +34,11 @@ DEGREES = {
            "Laurea Magistrale in Intelligenza Artificiale",
            "Laurea in Ingegneria Informatica", "Laurea Magistrale in Statistica"],
 }
+
+UNIVERSITIES = ["Università di Bari Aldo Moro", "Politecnico di Milano", "Università di Bologna",
+                "Sapienza Università di Roma", "Università di Padova", "Politecnico di Torino",
+                "Università di Napoli Federico II", "University of Manchester",
+                "Technical University of Munich", "Universidad de Madrid"]
+
+CITIES = ["Bari", "Milano", "Roma", "Torino", "Bologna", "Napoli", "Firenze", "Padova",
+          "Lecce", "Verona", "London", "Berlin"]
