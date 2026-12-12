@@ -1,0 +1,8 @@
+# Dataset generation
+faker==40.69.0
+## Training and evaluation (installed in Colab; see notebook)
+unsloth
+transformers
+trl
+pydantic
+datasets
