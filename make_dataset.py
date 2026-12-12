@@ -6,7 +6,7 @@ from faker import Faker
 SYSTEM_PROMPT = (
     "You extract structured data from a CV. Reply with JSON only, using exactly "
     "these keys: full_name, current_title, location, years_experience, skills, "
-    "education, languages. Use null for a missing value and [] for a missing list. "
+    "education. Use null for a missing value and [] for a missing list. "
     "Never invent information that is not in the CV."
 )
 
@@ -113,7 +113,7 @@ def render_cv(p, rng):
                 f"SUMMARY\n{p['title_shown']} with {yrs}." if p["has_years"] else "SUMMARY\nMotivated professional.",
                 f"\nSKILLS\n{skills_bullets}",
                 f"\nEDUCATION\n{edu}" if edu else None,
-                f"\nLANGUAGES\n{langs}" if langs else None]),
+                f"\nLANGUAGES\n{langs}" if langs else None] if x is not None),
             lambda: (f"{p['full_name']} | {p['title_shown']}" + (f" | {loc}" if loc else "")
                      + f"\n{p['email']}\n\n"
                      + (f"I have {yrs} working as a {p['title_shown']}. " if p["has_years"] else "")
@@ -126,7 +126,7 @@ def render_cv(p, rng):
                 f"Experience: {years} years" if p["has_years"] else None,
                 f"Tech stack: {skills_comma}",
                 f"Degree: {edu}" if edu else None,
-                f"Spoken languages: {langs}" if langs else None]),
+                f"Spoken languages: {langs}" if langs else None] if x is not None),
             lambda: (f"# {p['full_name']}\n**{p['title_shown']}**" + (f" — {loc}" if loc else "")
                      + "\n\n## Profile\n"
                      + (f"{yrs} in the field. " if p["has_years"] else "Experienced professional. ")
@@ -143,7 +143,7 @@ def render_cv(p, rng):
                 f"PROFILO\n{p['title_shown']} con {yrs}." if p["has_years"] else "PROFILO\nProfessionista motivato.",
                 f"\nCOMPETENZE\n{skills_bullets}",
                 f"\nFORMAZIONE\n{edu}" if edu else None,
-                f"\nLINGUE\n{langs}" if langs else None]),
+                f"\nLINGUE\n{langs}" if langs else None] if x is not None),
             lambda: (f"{p['full_name']} – {p['title_shown']}" + (f" – {loc}" if loc else "")
                      + f"\n{p['email']}\n\n"
                      + (f"Ho {yrs} come {p['title_shown']}. " if p["has_years"] else "")
@@ -156,7 +156,7 @@ def render_cv(p, rng):
                 f"Esperienza: {years} anni" if p["has_years"] else None,
                 f"Competenze tecniche: {skills_comma}",
                 f"Titolo di studio: {edu}" if edu else None,
-                f"Lingue conosciute: {langs}" if langs else None]),
+                f"Lingue conosciute: {langs}" if langs else None] if x is not None),
             lambda: (f"# {p['full_name']}\n**{p['title_shown']}**" + (f" — {loc}" if loc else "")
                      + "\n\n## Chi sono\n"
                      + (f"{yrs} nel settore. " if p["has_years"] else "Professionista con esperienza. ")
@@ -178,9 +178,11 @@ def make_label(p):
         "languages": (p["languages"] if p["has_languages"] else []),
     }
 
-if __name__ == "__main__":
-    rng = random.Random(42)
-    faker = Faker.seed(0)
-    for _ in range(9):
-        p = make_person(Faker("en_GB"), Faker("it_IT"), rng)
-        print(json.dumps(make_label(p), ensure_ascii=False, indent=2))
+def to_chat(cv_text, label):
+    """Return a list of messages for the chat model, with system prompt and user message."""
+    return {"messages": [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": cv_text},
+        {"role": "assistant", "content": json.dumps(label, ensure_ascii=False)},
+    ]
+}
