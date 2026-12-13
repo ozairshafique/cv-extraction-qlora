@@ -226,6 +226,7 @@ def main():
         with open(name, "w", encoding="utf-8") as f:
             for row in data:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    print(f"Generated {len(train)} training samples and {len(test)} test samples")
 
 if __name__ == "__main__":
     main()
