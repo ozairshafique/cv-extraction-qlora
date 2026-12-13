@@ -1,3 +1,18 @@
+
+"""
+Synthetic CV -> JSON dataset for QLoRA fine-tuning.
+
+- No API calls, no real people: every CV and its JSON label are generated
+  together, so the labels are correct by construction.
+- Italian and English CVs, 8 different layouts, some fields missing on purpose.
+- Output: train.jsonl and test.jsonl in chat format ("messages"), ready for
+  Unsloth / TRL SFTTrainer.
+
+Usage (Colab or local):
+    pip install faker
+    python make_dataset.py --n 300 --test 50 --seed 42
+"""
+
 import argparse
 import json
 import random
@@ -6,7 +21,7 @@ from faker import Faker
 SYSTEM_PROMPT = (
     "You extract structured data from a CV. Reply with JSON only, using exactly "
     "these keys: full_name, current_title, location, years_experience, skills, "
-    "education. Use null for a missing value and [] for a missing list. "
+    "education, languages. Use null for a missing value and [] for a missing list. "
     "Never invent information that is not in the CV."
 )
 
@@ -186,3 +201,31 @@ def to_chat(cv_text, label):
         {"role": "assistant", "content": json.dumps(label, ensure_ascii=False)},
     ]
 }
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate a dataset of CVs and structured labels.")
+    parser.add_argument("--n", type=int, default=300, help="Number of CVs to generate")
+    parser.add_argument("--test", type=int, default=50, help="Number of CVs to generate for the test set")
+    parser.add_argument("--seed", type=int, default=42, help="Random seed for reproducibility")
+    args = parser.parse_args()
+
+    rng = random.Random(args.seed)
+    fake_en = Faker('en_GB')
+    fake_it = Faker('it_IT')
+    Faker.seed(args.seed)
+
+    rows = []
+    for _ in range(args.n):
+        p = make_person(fake_en, fake_it, rng)
+        rows.append(to_chat(render_cv(p, rng), make_label(p)))
+    rng.shuffle(rows) # Shuffle the rows to ensure randomness
+
+    # Split into train and test sets
+    train, test = rows[args.test:], rows[:args.test]
+    for name, data in [("train.jsonl", train), ("test.jsonl", test)]:
+        with open(name, "w", encoding="utf-8") as f:
+            for row in data:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+if __name__ == "__main__":
+    main()
