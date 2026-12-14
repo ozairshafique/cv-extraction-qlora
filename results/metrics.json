@@ -1,0 +1,39 @@
+{
+  "model": "unsloth/Qwen2.5-1.5B-Instruct",
+  "method": "QLoRA (4-bit base + LoRA r=16)",
+  "train_examples": 250,
+  "test_examples": 50,
+  "epochs": 2,
+  "train_minutes": 1.0,
+  "seed": 42,
+  "base": {
+    "n": 50,
+    "valid_json_%": 100.0,
+    "correct_keys_%": 94.0,
+    "full_name_%": 80.0,
+    "current_title_%": 76.0,
+    "location_%": 98.0,
+    "years_experience_%": 98.0,
+    "education_%": 0.0,
+    "languages_%": 24.0,
+    "skills_f1_%": 99.3,
+    "null_handling_%": 95.8,
+    "hallucinations": 1,
+    "avg_latency_s": 2.29
+  },
+  "fine_tuned": {
+    "n": 50,
+    "valid_json_%": 100.0,
+    "correct_keys_%": 100.0,
+    "full_name_%": 90.0,
+    "current_title_%": 100.0,
+    "location_%": 100.0,
+    "years_experience_%": 100.0,
+    "education_%": 100.0,
+    "languages_%": 100.0,
+    "skills_f1_%": 100.0,
+    "null_handling_%": 100.0,
+    "hallucinations": 0,
+    "avg_latency_s": 1.95
+  }
+}
